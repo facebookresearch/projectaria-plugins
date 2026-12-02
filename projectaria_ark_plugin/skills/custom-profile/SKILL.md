@@ -55,7 +55,6 @@ Catalog: https://facebookresearch.github.io/projectaria_tools/gen2/technical-spe
 | `rgb_camera.resolution` recognised | **Dataflow service aborts** |
 | ALS `exposure_time_us + 6000` ≤ sample period | Rejected |
 | ALS `exposure_mode: FIXED` requires `exposure_time_us` | Rejected |
-| **Never enable ML ET and `ht` together** | Session won't start |
 
 **Geometric ET: at most one of ET images / gaze results may exceed 5 Hz.** A third-party IP restriction, and a hard requirement — do not rely on the device to catch a violation for you. See the `et.type` section.
 
@@ -272,9 +271,8 @@ Enable the vertical and let the device add its dependencies — don't wire up th
 
 ### `et.type` — gaze algorithm
 
-`2` / `ET_ML_TURING` selects ML ET. Omitted, `0` / `ET_TYPE_UNDEFINED`, or `3` / `ET_GEOMETRICAL` all mean geometric ET, the default.
+Leave `et.type` unset, or set `0` / `ET_TYPE_UNDEFINED`, to run the device default: ML ET from OS v25, geometric ET on older OS versions. Set `3` / `ET_GEOMETRICAL` to keep geometric ET on every OS version.
 
-- ⛔ **ML ET cannot run with `ht`.** The device errors and the session never starts. Geometric ET has no such conflict — the pre-defined profiles run it alongside `ht`.
 - **Geometric ET carries a third-party IP restriction: at most one of ET images / gaze results may exceed 5 Hz.** For gaze above 5 Hz hold `et_cameras.rate_hz` at 5 (this is what `profile8` does: `et` 30 Hz, `et_cameras` 5 Hz); for images above 5 Hz hold `et.rate_hz` at 5. Treat it as a hard requirement. ML ET is exempt.
 
 The gaze stream's flavor differs per algorithm, so readers must dispatch on it.
