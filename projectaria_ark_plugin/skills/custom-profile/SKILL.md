@@ -273,7 +273,7 @@ Enable the vertical and let the device add its dependencies — don't wire up th
 
 Leave `et.type` unset, or set `0` / `ET_TYPE_UNDEFINED`, to run the device default: ML ET from OS v25, geometric ET on older OS versions. Set `3` / `ET_GEOMETRICAL` to keep geometric ET on every OS version.
 
-- **Geometric ET carries a third-party IP restriction: at most one of ET images / gaze results may exceed 5 Hz.** For gaze above 5 Hz hold `et_cameras.rate_hz` at 5 (this is what `profile8` does: `et` 30 Hz, `et_cameras` 5 Hz); for images above 5 Hz hold `et.rate_hz` at 5. Treat it as a hard requirement. ML ET is exempt.
+- **Geometric ET carries a third-party IP restriction: at most one of ET images / gaze results may exceed 5 Hz.** For gaze above 5 Hz hold `et_cameras.rate_hz` at 5; for images above 5 Hz hold `et.rate_hz` at 5. Treat it as a hard requirement. ML ET is exempt.
 
 The gaze stream's flavor differs per algorithm, so readers must dispatch on it.
 
